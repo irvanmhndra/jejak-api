@@ -102,9 +102,9 @@ func buildGPX(a *model.Activity, points []model.TrackPoint) string {
 	b.WriteString("    <type>" + a.Type + "</type>\n")
 	b.WriteString("    <trkseg>\n")
 	for _, p := range points {
-		b.WriteString(fmt.Sprintf(`      <trkpt lat="%.6f" lon="%.6f">`, p.Lat, p.Lng))
+		fmt.Fprintf(&b, `      <trkpt lat="%.6f" lon="%.6f">`, p.Lat, p.Lng)
 		if p.Ele != nil {
-			b.WriteString(fmt.Sprintf("<ele>%.1f</ele>", *p.Ele))
+			fmt.Fprintf(&b, "<ele>%.1f</ele>", *p.Ele)
 		}
 		if !p.T.IsZero() {
 			b.WriteString("<time>" + p.T.UTC().Format(time.RFC3339) + "</time>")
