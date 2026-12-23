@@ -1,0 +1,12 @@
+# Weekly dependency updates, grouped into one PR so they don't pile up.
+# A PR runs the normal checks, so an update that breaks the tests never merges.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      go: { patterns: ["*"] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
